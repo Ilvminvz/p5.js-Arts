@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>p5.js Sketches</title>
+    <link rel="stylesheet" type="text/css" href="style.css">
+    <script src="libraries/p5.min.js"></script>
+    <script src="libraries/p5.sound.min.js"></script>
+  </head>
+
+  <body>
+    <nav class="sketch-picker" aria-label="Sketch selection">
+      <label for="sketch-select">Choose a sketch</label>
+      <select id="sketch-select"></select>
+      <span id="sketch-error" role="alert"></span>
+    </nav>
+
+    <script>
+      (function () {
+        const sketches = [
+          { file: "Dense Point-Cloud Style.js", label: "Dense Point-Cloud Style" },
+          { file: "Flower_Petal Pattern.js", label: "Flower Petal Pattern" },
+          { file: "Simple Oscillating Circle(basic sin_cos).js", label: "Simple Oscillating Circle" },
+          { file: "Animated Parametric Cloud_Swirling Point Cloud.js", label: "Animated Parametric Cloud" },
+          { file: "sketch.js", label: "Sketch" }
+        ];
+        const defaultFile = sketches[0].file;
+        const requestedFile = new URLSearchParams(window.location.search).get("sketch");
+        const selectedFile = requestedFile || defaultFile;
+        const select = document.getElementById("sketch-select");
+        const error = document.getElementById("sketch-error");
+        const selectedSketch = sketches.find(function (sketch) {
+          return sketch.file === selectedFile;
+        });
+
+        sketches.forEach(function (sketch) {
+          const option = document.createElement("option");
+          option.value = sketch.file;
+          option.textContent = sketch.label;
+          select.appendChild(option);
+        });
+
+        select.addEventListener("change", function () {
+          window.location.search = "?sketch=" + encodeURIComponent(select.value);
+        });
+
+        if (!selectedSketch) {
+          select.value = defaultFile;
+          error.textContent = "That sketch isn't available. Choose one from the list.";
+          return;
+        }
+
+        select.value = selectedSketch.file;
+        document.write('<script src="' + encodeURIComponent(selectedSketch.file) + '"><\/script>');
+      })();
+    </script>
+  </body>
+</html>
